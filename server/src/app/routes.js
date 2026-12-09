@@ -1,0 +1,17 @@
+import { Router } from 'express';
+import authRoutes from '../modules/auth/auth.route.js';
+import profileRoutes from '../modules/profile/profile.route.js';
+import toysRoutes from '../modules/toys/toys.route.js';
+import categoriesRoutes from '../modules/categories/categories.route.js';
+import borrowingRoutes from '../modules/borrowing/borrowing.route.js';
+import adminRoutes from '../modules/admin/admin.route.js';
+import { loadUser } from '../shared/middlewares/auth.middleware.js';
+const router = Router();
+router.use(loadUser);
+router.use('/auth', authRoutes);
+router.use('/profile', profileRoutes);
+router.use('/toys', toysRoutes);
+router.use('/categories', categoriesRoutes);
+router.use('/loans', borrowingRoutes);
+router.use('/admin', adminRoutes);
+export default router;

@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import * as controller from './toys.controller.js';
+import { requireUser } from '../../shared/middlewares/auth.middleware.js';
+const router = Router();
+router.get('/', controller.getToys);
+router.get('/my', requireUser, controller.getMyToys);
+router.get('/:id', controller.getToy);
+router.post('/', requireUser, controller.saveToy);
+router.patch('/:id', requireUser, controller.saveToy);
+router.patch('/:id/visibility', requireUser, controller.setToyVisibility);
+router.delete('/:id', requireUser, controller.deleteToy);
+export default router;

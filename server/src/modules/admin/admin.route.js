@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import * as controller from './admin.controller.js';
+import * as toysController from '../toys/toys.controller.js';
+import { requireUser, requireAdmin } from '../../shared/middlewares/auth.middleware.js';
+const router = Router();
+router.use(requireUser, requireAdmin);
+router.get('/users', controller.getUsers);
+router.patch('/users/:id/status', controller.setUserStatus);
+router.get('/toys', toysController.getModerationToys);
+router.post('/toys/:id/review', toysController.reviewToy);
+export default router;
