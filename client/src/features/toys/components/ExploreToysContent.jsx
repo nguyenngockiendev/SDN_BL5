@@ -10,6 +10,7 @@ export default function ExploreToysContent({
   setFilters,
   loading,
   error,
+  user,
 }) {
   function search(event) {
     event.preventDefault();
@@ -65,7 +66,11 @@ export default function ExploreToysContent({
           <p className="text-body-sm text-light-on-surface-variant">{toys.length} món đồ chơi</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
             {toys.map((toy) => (
-              <ToyCard key={toy._id} toy={toy} />
+              <ToyCard
+                key={toy._id}
+                toy={toy}
+                isOwn={Boolean(user?._id && toy.owner?._id === user._id)}
+              />
             ))}
           </div>
         </>

@@ -20,9 +20,9 @@ export const loanStatus = {
   cancelled: 'Đã hủy',
 };
 export const conditions = {
-  new: 'Như mới',
-  good: 'Đã dùng, còn tốt',
-  worn: 'Có dấu hiệu đã sử dụng',
+  new: 'Như mới (99%)',
+  good: 'Đã dùng, còn tốt (90%)',
+  worn: 'Hư hỏng (dưới 85%)',
 };
 export function formatDate(value) {
   return value ? new Date(value).toLocaleDateString('vi-VN') : 'Chưa ghi nhận';
