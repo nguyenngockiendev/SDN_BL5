@@ -78,6 +78,13 @@ export default function ToyForm({
               name="description"
               defaultValue={toy?.description || ''}
               required
+              onChange={(e) =>
+                e.target.setCustomValidity(
+                  e.target.value.trim()
+                    ? ''
+                    : 'Vui lòng nhập mô tả (không chỉ chứa khoảng trắng)!',
+                )
+              }
               rows={4}
               className="mt-xs w-full border rounded-md p-sm"
             />
@@ -95,7 +102,7 @@ export default function ToyForm({
             />
           </label>
           <p className="text-body-sm text-light-on-surface-variant">
-            Tối đa 4 ảnh, mỗi ảnh tối đa 3 MB.
+            Cần ít nhất 1 ảnh, tối đa 4 ảnh, mỗi ảnh tối đa 3 MB.
           </p>
           <div className="flex flex-wrap gap-sm">
             {images.map((image, index) => (

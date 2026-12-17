@@ -35,7 +35,6 @@ export default function useMyToys() {
     }
   }
   async function deleteToy(id) {
-    if (!window.confirm('Xóa món đồ chơi này?')) return;
     try {
       setBusy(true);
       setError('');

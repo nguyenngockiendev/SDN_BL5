@@ -12,10 +12,15 @@ export default function PageState({ loading, error, message }) {
         role="alert"
         className="p-md rounded-md bg-light-error-container text-light-on-error-container"
       >
-        {error}{' '}
-        <Link className="underline" to="/login">
-          Đăng nhập
-        </Link>
+        {error}
+        {/đăng nhập/i.test(error) && (
+          <>
+            {' '}
+            <Link className="underline" to="/login">
+              Đăng nhập
+            </Link>
+          </>
+        )}
       </div>
     );
   return message ? (

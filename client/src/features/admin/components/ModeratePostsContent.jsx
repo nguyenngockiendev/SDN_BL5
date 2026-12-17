@@ -77,35 +77,28 @@ export default function ModeratePostsContent({
               <p className="whitespace-pre-wrap">{toy.description}</p>
               <p>{approvalStatus[toy.approvalStatus]}</p>
               {toy.reviewReason && <p className="text-warning">{toy.reviewReason}</p>}
-              <form onSubmit={(event) => review(event, toy._id)} className="flex flex-wrap gap-sm">
-                <input
-                  aria-label={'Lý do xử lý ' + toy.name}
-                  name="reason"
-                  placeholder="Lý do từ chối hoặc ẩn bài"
-                  className="border rounded-md p-sm flex-1"
-                />
-                {toy.approvalStatus === 'pending' && (
-                  <>
-                    <Button type="submit" name="decision" value="approved" disabled={busy}>
-                      Duyệt bài
-                    </Button>
-                    <Button
-                      secondary
-                      type="submit"
-                      name="decision"
-                      value="rejected"
-                      disabled={busy}
-                    >
-                      Từ chối
-                    </Button>
-                  </>
-                )}
-                {toy.approvalStatus !== 'hidden' && (
-                  <Button secondary type="submit" name="decision" value="hidden" disabled={busy}>
-                    Ẩn bài vi phạm
+              {toy.approvalStatus === 'pending' && (
+                <form onSubmit={(event) => review(event, toy._id)} className="flex flex-wrap gap-sm">
+                  <input
+                    aria-label={'Lý do xử lý ' + toy.name}
+                    name="reason"
+                    placeholder="Lý do từ chối"
+                    className="border rounded-md p-sm flex-1"
+                  />
+                  <Button type="submit" name="decision" value="approved" disabled={busy}>
+                    Duyệt bài
                   </Button>
-                )}
-              </form>
+                  <Button
+                    danger
+                    type="submit"
+                    name="decision"
+                    value="rejected"
+                    disabled={busy}
+                  >
+                    Từ chối
+                  </Button>
+                </form>
+              )}
             </div>
           </article>
         ))}

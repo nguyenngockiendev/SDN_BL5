@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageLayout from '../../../layouts/DashboardLayout/PageLayout';
 import PageState from '../../../shared/components/PageState';
@@ -13,6 +14,15 @@ export default function MyToysContent({
   changeVisibility,
   deleteToy,
 }) {
+  const [confirmToy, setConfirmToy] = useState(null);
+
+  async function confirmDelete() {
+    if (!confirmToy) return;
+    const id = confirmToy._id;
+    setConfirmToy(null);
+    await deleteToy(id);
+  }
+
   return (
     <PageLayout
       title="Đồ chơi của tôi"
@@ -39,7 +49,8 @@ export default function MyToysContent({
             <div className="p-md flex flex-col gap-sm">
               <h2 className="font-semibold">{toy.name}</h2>
               <p>
-                {approvalStatus[toy.approvalStatus]} — {toyStatus[toy.status]}
+                {approvalStatus[toy.approvalStatus]} —{' '}
+                {toy.approvalStatus === 'rejected' ? 'Chỉnh sửa lại' : toyStatus[toy.status]}
               </p>
               {toy.reviewReason && <p className="text-warning">{toy.reviewReason}</p>}
               <Link to={'/toys/' + toy._id} className="text-light-primary underline">
@@ -56,7 +67,7 @@ export default function MyToysContent({
                   <Button secondary disabled={busy} onClick={() => changeVisibility(toy)}>
                     {toy.status === 'hidden' ? 'Cho mượn tiếp' : 'Tạm ẩn'}
                   </Button>
-                  <Button secondary disabled={busy} onClick={() => deleteToy(toy._id)}>
+                  <Button danger disabled={busy} onClick={() => setConfirmToy(toy)}>
                     Xóa
                   </Button>
                 </div>
@@ -65,6 +76,32 @@ export default function MyToysContent({
           </article>
         ))}
       </div>
+      {confirmToy && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirm-delete-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-md"
+        >
+          <div className="w-full max-w-md rounded-lg bg-white p-lg shadow-lg flex flex-col gap-md">
+            <h2 id="confirm-delete-title" className="font-semibold text-lg">
+              Xác nhận xóa đồ chơi
+            </h2>
+            <p className="text-light-on-surface-variant">
+              Bạn có chắc chắn muốn xóa <strong>{confirmToy.name}</strong>? Hành động này không thể
+              hoàn tác.
+            </p>
+            <div className="flex justify-end gap-sm">
+              <Button secondary disabled={busy} onClick={() => setConfirmToy(null)}>
+                Hủy
+              </Button>
+              <Button danger disabled={busy} onClick={confirmDelete}>
+                Xóa
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </PageLayout>
   );
 }

@@ -69,10 +69,24 @@ export default function useToyForm(id) {
     }
   }
   async function saveToy(data) {
+    const name = typeof data.name === 'string' ? data.name.trim() : '';
+    const description = typeof data.description === 'string' ? data.description.trim() : '';
+    if (!name) {
+      setError('Vui lòng nhập tên đồ chơi!');
+      return null;
+    }
+    if (!description) {
+      setError('Vui lòng nhập mô tả (không chỉ chứa khoảng trắng)!');
+      return null;
+    }
+    if (!images.length) {
+      setError('Vui lòng tải lên ít nhất 1 ảnh đồ chơi!');
+      return null;
+    }
     try {
       setBusy(true);
       setError('');
-      return await saveToyAPI(id, { ...data, images });
+      return await saveToyAPI(id, { ...data, name, description, images });
     } catch (error) {
       setError(errorMessage(error));
       return null;

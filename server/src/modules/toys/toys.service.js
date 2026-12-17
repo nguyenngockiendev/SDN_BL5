@@ -61,8 +61,10 @@ export const saveToy = async (id, data, user) => {
   if (!['new', 'good', 'worn'].includes(data.condition))
     throw { status: 400, message: 'Tình trạng đồ chơi không hợp lệ!' };
   const images = data.images ?? [];
+  if (!Array.isArray(images) || images.length < 1) {
+    throw { status: 400, message: 'Vui lòng tải lên ít nhất 1 ảnh đồ chơi!' };
+  }
   if (
-    !Array.isArray(images) ||
     images.length > 4 ||
     images.some(
       (image) =>

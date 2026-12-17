@@ -36,7 +36,9 @@ export default function ToyDetailContent({ toy, user, loading, error }) {
           <section className="p-lg bg-white rounded-lg border border-light-outline-variant flex flex-col gap-md">
             <p>{toy.category?.name}</p>
             <div className="flex gap-sm">
-              <StatusBadge>{toyStatus[toy.status]}</StatusBadge>
+              <StatusBadge>
+                {toy.approvalStatus === 'rejected' ? 'Chỉnh sửa lại' : toyStatus[toy.status]}
+              </StatusBadge>
               {ownToy && <StatusBadge warning>{approvalStatus[toy.approvalStatus]}</StatusBadge>}
             </div>
             <p>{conditions[toy.condition]}</p>
