@@ -63,7 +63,7 @@ export const createBorrowRequest = async (data, user) => {
     approvalStatus: 'approved',
     currentLoan: null,
   }).populate('owner', 'status');
-  if (!toy || toy.owner.status !== 'active')
+  if (!toy || toy.owner?.status !== 'active')
     throw { status: 409, message: 'Đồ chơi hiện không khả dụng!' };
   if (String(toy.owner._id) === String(user._id))
     throw { status: 400, message: 'Bạn không thể mượn đồ chơi của chính mình!' };

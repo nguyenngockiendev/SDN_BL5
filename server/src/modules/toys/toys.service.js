@@ -33,10 +33,10 @@ export const getToy = async (id, user) => {
   checkId(id);
   const toy = await Toys.findById(id).populate(populateToy).lean();
   if (!toy) throw { status: 404, message: 'Không tìm thấy đồ chơi!' };
-  const canManage = user && (user.role === 'admin' || String(toy.owner._id) === String(user._id));
+  const canManage = user && (user.role === 'admin' || String(toy.owner?._id) === String(user._id));
   if (
     !canManage &&
-    (toy.approvalStatus !== 'approved' || toy.status === 'hidden' || toy.owner.status !== 'active')
+    (toy.approvalStatus !== 'approved' || toy.status === 'hidden' || toy.owner?.status !== 'active')
   ) {
     throw { status: 404, message: 'Đồ chơi này chưa được hiển thị!' };
   }
